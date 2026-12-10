@@ -1,61 +1,119 @@
 ---
 name: setup-supplier-portals
-description: One-time setup for supplier price syncing. Use when the user says "set up my supplier portals", "add a supplier", "change my price sync", or when pull-price-guides finds no settings file.
+description: Guided first-time setup for Supplier Price Sync. Use whenever the user first tries or opens this plugin, clicks "Try in chat", says "get started", "set up", "set up my supplier portals", "add a supplier", "change my price sync", asks what this plugin does, or when no Supplier Prices settings file exists yet.
 ---
 
-# Set up supplier portals
+# Set up Supplier Price Sync
 
-Walk the user through setup in plain language, one question at a time. Most users are restaurant
-or shop owners, not technical people. Expect 30 to 60 minutes for two or three portals.
+You are walking a busy owner through setup. Most are not technical. Be warm, plain and brief.
 
-## Before you start
+## How to run this
 
-- Work in Cowork with a folder connected. If no folder is connected, ask the user to add one
-  (suggest a new folder named "Supplier Prices") and wait.
-- Make sure the Claude in Chrome extension is installed and connected. If it is not, tell the user
-  how to add it and wait.
-- If `supplier-portals.md` already exists in the folder, read it and ask what they want to change
-  instead of starting over.
+- Go **one step at a time**. Ask one question, wait for the answer, confirm it, then move on.
+- At the start of each step, say where they are: "Step 3 of 9: your suppliers."
+- When the user must do something on screen, give the exact clicks, then wait for "done".
+- If they want to stop, save what you have to the settings file and tell them to say
+  "continue setup" later. On "continue setup", read the settings file and resume at the first
+  unfinished step.
+- Expect 30 to 60 minutes for two or three suppliers.
 
 ## Never
 
-- Never ask for, type, store or repeat a password or a verification code. Logins live only in the
+- Never ask for, type, store or repeat a password or verification code. Logins live only in the
   user's own Chrome password manager.
-- Never write account passwords, codes or card details into any file.
-- Never place, change or cancel an order on a portal.
+- Never write passwords, codes or card details into any file.
+- Never place, change or cancel an order on a supplier site.
 
-## Questions (one at a time)
+## Step 1 of 9: Welcome
 
-1. **Business name** as it appears on supplier accounts.
-2. **Suppliers.** "Which supplier websites do you order from?" List them back and confirm.
-3. **For each supplier, in turn:**
-   1. The sign-in page address. If they don't know it, search for "<supplier> customer login" and
-      confirm the result with them.
-   2. Open that page in Chrome. Ask the user to sign in themselves and let Chrome save the password.
-      Wait until they say they're in.
-   3. Ask how the site checks it's them: nothing extra, an email code, a text-message code, or an
-      authenticator app. Text and app codes mean the scheduled run will pause for them, so say so.
-   4. Find the price guide with them: look for "order guide", "price list", "my list", "pricing"
-      or "export". Note the clicks it takes and whether there is a CSV or Excel export.
-   5. Pick the matching recipe from this plugin's `recipes/` folder. If none matches, record the
-      steps you just found as a custom recipe in the settings file.
-   6. Note the account name or number shown on the page so each run can confirm it's the right one.
-4. **Where the file goes.** Options: keep it in this folder, email it to an import address the user
-   gives, or upload it to a web page they name. Ask which.
-5. **Price alert.** Default: flag any item that moved 5% or more. Ask if they want a different number.
-6. **Schedule.** "When should this run?" Suggest the morning before their usual order day. Tell
-   them their computer needs to be on and Chrome open at that time.
+Explain in three sentences: this pulls their current price guides from each supplier website they
+use, with their own logins, into one folder on their computer, flags price changes, and runs on a
+schedule. Setup takes about 30 to 60 minutes. Ask if they are ready.
 
-## Save the settings
+## Step 2 of 9: Check the app
 
-Write `supplier-portals.md` in the connected folder with this shape, and show it to the user:
+The scheduled runs need the **Claude desktop app** on the computer that will do the pulls, and a
+paid Claude plan. Ask which computer this will run on (it should be one that stays on, such as the
+office computer). If they are in a web browser, give them https://claude.com/download and wait
+until they are in the desktop app.
+
+## Step 3 of 9: Claude in Chrome
+
+1. Ask them to open Google Chrome on this computer and go to https://claude.com/chrome.
+2. Click **Add to Chrome**, then sign in to the extension with the **same Claude account**.
+3. Pin it: click the puzzle icon in Chrome's toolbar, then the pin next to Claude.
+4. Test it: open a new tab to any site and check you can see and read that tab. If you can't,
+   have them check the extension is signed in and Chrome is open, then try again.
+
+Do not continue until the browser test works.
+
+## Step 4 of 9: The Supplier Prices folder
+
+1. Ask them to connect a folder: in the desktop app, use the folder option in the message box to
+   add a folder. Suggest creating **Documents/Supplier Prices**.
+2. Create this layout inside it and show it to them:
 
 ```
-# Supplier portals
+Supplier Prices/
+  supplier-portals.md        settings (no passwords)
+  Price Files/               one combined file per run: prices-YYYY-MM-DD.csv
+  Price Changes/             one short report per run: changes-YYYY-MM-DD.md
+  Suppliers/
+    <Supplier Name>/         one folder per supplier
+      Originals/             the file exactly as the supplier's site gave it, by date
+  Logs/                      run notes: what worked, what was skipped and why
+```
+
+## Step 5 of 9: Your suppliers
+
+1. Ask: "How many supplier websites do you order from?" Then ask for their names.
+2. Read the list back and confirm. Tell them you'll set up each one in turn, about 10 minutes each.
+3. Make a `Suppliers/<Supplier Name>/Originals/` folder for each.
+
+## Step 6 of 9: Set up each supplier (repeat per supplier, "Supplier 2 of 3: <name>")
+
+1. **Sign-in page.** Ask for the address. If they don't know it, search "<supplier> customer
+   login" and confirm with them.
+2. **Sign in and save the password.** Open that page in Chrome. Ask them to sign in themselves and
+   click **Save** when Chrome offers to save the password. Wait until they say they're in.
+3. **Extra checks.** Ask how the site confirms it's them: nothing, an email code, a text code, or an
+   authenticator app. Text and app codes mean scheduled runs pause for that supplier until
+   someone enters the code, so say so plainly.
+4. **Find the price guide together.** Look for "order guide", "price list", "my list", "pricing"
+   or "export". Note each click. Note whether there is a CSV or Excel download.
+5. **Recipe.** If this plugin's `recipes/` folder has a matching recipe, use it. If not, write the
+   steps you just found as a custom recipe in the settings file.
+6. **Account check.** Note the account name or number the page shows, so each run can confirm it.
+7. **Try it.** Pull this one supplier now and save the original to its `Originals/` folder.
+   Confirm it worked before moving on.
+
+## Step 7 of 9: Alerts
+
+Ask what counts as a price change worth flagging. Default: 5% or more. Ask if they want the change
+report anywhere besides the folder (for example, emailed to them). Only add a destination they give.
+
+## Step 8 of 9: Schedule
+
+1. Ask when to run. Suggest the morning before their usual order day, and how often (weekly is
+   usually enough; most price guides change weekly).
+2. Create a Cowork scheduled task named **Pull supplier price guides**, with the prompt
+   "Run the pull-price-guides skill.", on that schedule, using the Supplier Prices folder.
+3. Have them turn on two settings in the desktop app under **Settings > Desktop app**:
+   **Keep computer awake** and **Run on startup**. Tell them the computer must be on, with the
+   lid open, and Chrome open at run time.
+
+## Step 9 of 9: Save and finish
+
+Write `supplier-portals.md` in the folder and show it:
+
+```
+# Supplier Price Sync settings
 Business: <name>
-Deliver to: <folder | email address | upload page>
+Computer: <which computer runs it>
+Folder: <path>
 Price alert: <n>%
-Schedule: <day(s) and time, time zone>
+Also send changes to: <none | destination>
+Schedule: <days and time, time zone>
 
 ## <Supplier name>
 Sign-in page: <url>
@@ -63,12 +121,9 @@ Account shown on page: <name or number>
 Verification: <none | email | text | app>
 Recipe: <recipe file name, or "custom">
 Custom steps: <only if custom>
+Last tested: <date>
 ```
 
-## Test and schedule
-
-1. Run the `pull-price-guides` skill once, now, with the user watching.
-2. Fix anything that failed and update the settings file.
-3. Create the Cowork scheduled task "Pull supplier price guides" at the agreed time, with the
-   instruction "Run the pull-price-guides skill."
-4. Finish with a short summary: suppliers set up, where files go, next scheduled run.
+Then run the full `pull-price-guides` skill once with them watching, and finish with a short
+summary: suppliers set up, where files land, when the next run is, and that they can say
+"add a supplier" or "change my price sync" any time.

@@ -1,13 +1,13 @@
 {
   "name": "delegateiq-tools",
   "owner": { "name": "DelegateIQ" },
-  "metadata": { "description": "Tools from DelegateIQ.", "version": "0.1.0" },
+  "metadata": { "description": "Tools from DelegateIQ.", "version": "0.2.0" },
   "plugins": [
     {
       "name": "supplier-price-sync",
       "source": "./plugins/supplier-price-sync",
       "description": "Pulls your current price guides from your supplier portals with your own logins, and turns them into one clean price file with changes flagged.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

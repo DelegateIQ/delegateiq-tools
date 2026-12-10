@@ -10,8 +10,8 @@ that business can already see.
 
 ## Start
 
-1. Read `supplier-portals.md` in the connected folder. If it is missing, stop and run the
-   `setup-supplier-portals` skill instead.
+1. Read `supplier-portals.md` in the connected Supplier Prices folder. If it is missing, or the
+   user has not finished setup, stop and run the `setup-supplier-portals` skill instead.
 2. Read the recipe named for each supplier from this plugin's `recipes/` folder.
 
 ## For each supplier
@@ -36,14 +36,20 @@ One row per item per supplier, with these columns:
 `supplier, account, item_number, description, pack_size, brand, case_price, unit_price, previous_price, change_pct, effective_date, pulled_at`
 
 - Copy prices exactly. Never estimate or fill in a missing price: leave it blank.
-- `previous_price` comes from the most recent earlier file in the folder, matched on supplier and
-  item number.
-- Save it as `prices-<YYYY-MM-DD>.csv` in the connected folder, plus the original export from each
-  supplier in a `raw/<YYYY-MM-DD>/` subfolder.
+- Match `previous_price` on supplier and item number.
+- `previous_price` comes from the most recent earlier file in `Price Files/`.
+- Save the combined file as `Price Files/prices-<YYYY-MM-DD>.csv`.
+- Save each supplier's original export, unchanged, as
+  `Suppliers/<Supplier Name>/Originals/<YYYY-MM-DD>.<csv|xlsx>`.
+- Write `Price Changes/changes-<YYYY-MM-DD>.md`: items at or above the price alert, biggest
+  increases first, then decreases.
+- Append a few lines to `Logs/<YYYY-MM>.md`: time, suppliers pulled, item counts, anything skipped
+  and why.
 
 ## Deliver and report
 
-1. Deliver the file as the settings file says. If delivery fails, keep the file and say so.
+1. If the settings name another destination for the change report, send it there. If that fails,
+   keep the files and say so.
 2. Report in a few lines:
    - Suppliers pulled and item counts; any skipped, and why.
    - How many items went up and down.
