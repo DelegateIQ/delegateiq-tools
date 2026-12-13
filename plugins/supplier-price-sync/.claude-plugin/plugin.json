@@ -1,6 +1,0 @@
-{
-  "name": "supplier-price-sync",
-  "version": "0.2.0",
-  "description": "Pulls your current price guides from your supplier portals with your own logins, and turns them into one clean price file with changes flagged.",
-  "author": { "name": "DelegateIQ" }
-}

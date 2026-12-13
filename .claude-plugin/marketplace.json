@@ -1,13 +1,18 @@
 {
   "name": "delegateiq-tools",
-  "owner": { "name": "DelegateIQ" },
-  "metadata": { "description": "Tools from DelegateIQ.", "version": "0.2.0" },
+  "owner": {
+    "name": "DelegateIQ"
+  },
+  "metadata": {
+    "description": "Small tools that collect your business data into one place.",
+    "version": "0.3.0"
+  },
   "plugins": [
     {
-      "name": "supplier-price-sync",
-      "source": "./plugins/supplier-price-sync",
-      "description": "Pulls your current price guides from your supplier portals with your own logins, and turns them into one clean price file with changes flagged.",
-      "version": "0.2.0"
+      "name": "vendor-portal-sync",
+      "source": "./plugins/vendor-portal-sync",
+      "description": "Logs in to the supplier and vendor websites you already use, with your own logins, and saves their order guides and invoices into one organized folder on your computer, on a schedule or when you ask.",
+      "version": "0.3.0"
     }
   ]
 }

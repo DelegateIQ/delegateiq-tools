@@ -1,14 +1,14 @@
-# DelegateIQ tools
+# Vendor Portal Sync
 
-A Claude plugin marketplace.
+Logs in to the supplier and vendor websites you already use, with your own logins, and saves their
+order guides and invoices into one organized folder on your computer.
 
 ## Install
 
-1. In Claude, open **Plugins**, select **Add**, then **Add Marketplace**.
-2. Paste this repository's URL.
-3. Install **supplier-price-sync**, and turn on **Sync automatically** so fixes arrive on their own.
-4. In Cowork, say **"set up my supplier portals"**, or type `/supplier-price-sync:setup`.
+1. In the Claude desktop app, open **Plugins**, select **Add**, then **Add Marketplace**.
+2. Paste this repository's address.
+3. Install **Vendor Portal Sync**.
+4. Start a new chat and type **set up my supplier portals**.
 
-Setup walks you through installing Claude in Chrome, creating your Supplier Prices folder, and adding each supplier.
-
-Your logins stay in your own browser. Nothing in this repository holds account details.
+Claude walks you through the rest, one step at a time. Your passwords stay in your own browser.
+Nothing here holds account details.

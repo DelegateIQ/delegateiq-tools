@@ -1,0 +1,8 @@
+{
+  "name": "vendor-portal-sync",
+  "version": "0.3.0",
+  "description": "Logs in to the supplier and vendor websites you already use, with your own logins, and saves their order guides and invoices into one organized folder on your computer, on a schedule or when you ask.",
+  "author": {
+    "name": "DelegateIQ"
+  }
+}
