@@ -10,5 +10,6 @@ order guides and invoices into one organized folder on your computer.
 3. Install **Vendor Portal Sync**.
 4. Start a new chat and type **set up my supplier portals**.
 
-Claude walks you through the rest, one step at a time. Your passwords stay in your own browser.
+Claude walks you through the rest, one step at a time. Your passwords stay in your own browser,
+or in 1Password if you already use it on a Mac.
 Nothing here holds account details.

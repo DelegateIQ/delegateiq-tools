@@ -30,7 +30,8 @@ You are walking a busy owner through setup. Most are not technical. Be warm, pla
 
 ## Never
 
-- Never ask for, type, store or repeat a password. Logins live in the user's own browser.
+- Never ask for, type, store or repeat a password. Logins live in the user's own browser or
+  password manager.
 - Never ask the user to turn off two-step verification or any other security setting.
 - Never write passwords, codes or card details into any file.
 - Never place, change or cancel an order.
@@ -75,17 +76,32 @@ Vendor Files/
 
 ## Step 5 of 7: Suppliers
 
-1. Ask: "How many supplier websites do you want set up?" Then ask for their names. Read the list
+1. **Password manager.** Ask: "Do you already use 1Password on this computer?"
+   - **Yes, on a Mac:** use 1Password. Have them confirm the 1Password desktop app and the
+     1Password extension in Chrome are installed and signed in, then follow 1Password's own
+     "1Password for Claude" setup steps (search that name on 1password.com) and say "done".
+     Explain: each time Claude signs in, 1Password asks them to approve with Touch ID, so
+     scheduled runs wait until someone approves. Claude never sees the password.
+   - **Yes, on Windows:** say 1Password's Claude sign-in only works on a Mac for now, and use
+     Chrome's saved passwords instead.
+   - **No:** use Chrome's saved passwords. It's free and already built in. Don't suggest buying a
+     password manager. Mention 1Password only if Chrome won't fill a supplier's login during the
+     **Try it** step below.
+   Record the choice as `Password manager` in the settings file.
+2. Ask: "How many supplier websites do you want set up?" Then ask for their names. Read the list
    back and confirm. Tell them each takes about 10 to 15 minutes.
-2. For each supplier, say "Supplier 2 of 3: <name>" and do these in order:
+3. For each supplier, say "Supplier 2 of 3: <name>" and do these in order:
    1. **Sign-in page.** Ask for the address. If they don't know it, search "<supplier> customer
       login" and confirm with them.
    2. **Sign in and save the password.** Open the page in Chrome. Ask them to sign in themselves,
-      tick **Remember me** or **Keep me signed in** if the site offers it, and click **Save** when
-      Chrome offers to save the password. Wait until they say they're in.
+      tick **Remember me** or **Keep me signed in** if the site offers it, and save the login: in
+      1Password if they use it (make sure the login is saved there for this site), otherwise click
+      **Save** when Chrome offers to save the password. Wait until they say they're in.
    3. **Extra security.** Ask whether the site sends a code by text, email or an app when they sign
       in. Explain: when a code is needed, Claude will pause and ask them for it, and they'll get a
-      notification. Never suggest turning the code off.
+      notification. If they use 1Password and the code comes from an authenticator app, they can
+      save that code in the supplier's 1Password login so it fills in for them. Never suggest
+      turning the code off.
    4. **What to pull.** Ask which files to collect: order guide (default), invoices, or both.
    5. **Find it together.** Look for "order guide", "my list", "price list", "invoices" or
       "download". Note each click and the download button. If you can't find it, ask them to show
@@ -93,7 +109,7 @@ Vendor Files/
    6. **Account check.** Note the account name or number the page shows.
    7. **Try it.** Download the file now, save it unchanged in that supplier's folder, and show them
       where it landed.
-3. If a matching recipe exists in this plugin's `recipes/` folder, use it; otherwise record the
+4. If a matching recipe exists in this plugin's `recipes/` folder, use it; otherwise record the
    steps you found as custom steps in the settings file.
 
 ## Step 6 of 7: Schedule
@@ -114,6 +130,7 @@ Write `vendor-portals.md` in the folder and show it:
 Business: <name>
 Computer: <which computer>
 Folder: <path>
+Password manager: <Chrome | 1Password>
 Schedule: <days, time, time zone>
 
 ## <Supplier name>

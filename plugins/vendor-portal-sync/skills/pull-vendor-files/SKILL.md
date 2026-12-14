@@ -17,9 +17,12 @@ business can already see.
 ## For each supplier
 
 1. Open the sign-in page in Chrome. If already signed in, continue.
-2. If a sign-in form appears, let Chrome fill the saved login and click sign in. Never type a
-   password, and never ask for one in chat. If Chrome doesn't fill it, ask the user to sign in in
-   the Chrome window and say "done".
+2. If a sign-in form appears, fill the saved login with the password manager in the settings:
+   - **1Password:** request the login through 1Password. Tell the user "<Supplier> needs your
+     approval in 1Password" and wait for them to approve.
+   - **Chrome:** let Chrome fill the saved login.
+   Then click sign in. Never type a password, and never ask for one in chat. If the login doesn't
+   fill, ask the user to sign in in the Chrome window and say "done".
 3. **Security code.** If the site asks for a text, email or app code:
    - Tell the user plainly: "<Supplier> is asking for a sign-in code. Enter it in the Chrome window
      and say done, or send me the code here if you're away from the computer." Then wait.
