@@ -13,3 +13,7 @@ order guides and invoices into one organized folder on your computer.
 Claude walks you through the rest, one step at a time. Your passwords stay in your own browser,
 or in 1Password if you already use it on a Mac.
 Nothing here holds account details.
+
+## License
+
+Licensed use only. See LICENSE.
